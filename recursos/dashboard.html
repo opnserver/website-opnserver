@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard & Monitoramento — OPNServer</title>
+    <link rel="icon" type="image/png" href="../assets/images/Logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/animations.css" />
+  </head>
+  <body>
+        <a href="#conteudo-principal" class="skip-link">Ir para o conteúdo principal</a>
+
+    <header id="site-header" class="site-header">
+      <div class="container header-inner">
+        <a href="../index.html#inicio" class="brand-link" aria-label="OPNServer — Página inicial">
+          <img
+            src="../assets/images/Logo.png"
+            alt="OPNServer"
+            height="40"
+            class="brand-logo"
+            decoding="async"
+          />
+        </a>
+
+        <nav class="primary-nav" aria-label="Navegação principal">
+          <a href="../index.html#inicio" class="primary-nav__link">Início</a>
+
+          <div class="nav-item nav-item--has-dropdown">
+            <a href="index.html" class="primary-nav__link" aria-haspopup="true" aria-expanded="false">Recursos</a>
+            <div class="mega-menu" role="region" aria-label="Recursos e Módulos do OPNServer">
+              <div class="mega-menu__content">
+                <div class="mega-menu__group">
+                  <div class="mega-menu__label">Módulos da V1</div>
+                  <div class="mega-menu__grid">
+                    <a href="active-directory.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--security" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                      </svg>
+                      <span>Active Directory (Samba 4)</span>
+                    </a>
+                    <a href="dns.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--network" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="2" y1="12" x2="22" y2="12" />
+                      </svg>
+                      <span>DNS (Samba Internal DNS)</span>
+                    </a>
+                    <a href="dhcp.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--server" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="3" width="20" height="6" rx="1.5" />
+                        <rect x="2" y="15" width="20" height="6" rx="1.5" />
+                      </svg>
+                      <span>DHCP Server (Kea DHCP)</span>
+                    </a>
+                    <a href="fileserver.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--backup" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z" />
+                      </svg>
+                      <span>File Server (SMB/CIFS)</span>
+                    </a>
+                    <a href="dashboard.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--monitor" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                      </svg>
+                      <span>Dashboard &amp; Monitoramento</span>
+                    </a>
+                    <a href="rede-sistema.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--ops" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2" />
+                      </svg>
+                      <span>Rede IPv4, Sistema &amp; systemd</span>
+                    </a>
+                  </div>
+                  <a href="index.html" class="mega-menu__all-link">Ver todos os recursos da V1</a>
+                </div>
+
+                <div class="mega-menu__group">
+                  <div class="mega-menu__label">Ferramentas &amp; Segurança</div>
+                  <div class="mega-menu__grid">
+                    <a href="seguranca-rbac.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--security" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="11" width="18" height="11" rx="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                      </svg>
+                      <span>RBAC &amp; Auditoria SQLite</span>
+                    </a>
+                    <a href="explorer-notepad.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--ops" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                      </svg>
+                      <span>Linux Explorer &amp; Notepad</span>
+                    </a>
+                    <a href="systemd.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--network" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="1 4 1 10 7 10" />
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+                      </svg>
+                      <span>Serviços systemd Controlados</span>
+                    </a>
+                    <a href="scripts-automatizados.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--backup" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="4 17 10 11 4 5" />
+                        <line x1="12" y1="19" x2="20" y2="19" />
+                      </svg>
+                      <span>Scripts automatizados</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <a href="index.html" class="mega-menu__feature">
+                <img src="../assets/images/opnserver-operacao.jpg" alt="Operação do OPNServer em servidor Ubuntu" loading="lazy" />
+                <div class="mega-menu__feature-overlay">
+                  <div class="mega-menu__feature-title">Ubuntu Server 26.04 Simplificado</div>
+                  <p class="mega-menu__feature-desc">
+                    Interface web moderna com Microsoft Fluent UI v9 conectada diretamente aos serviços nativos do Linux.
+                  </p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <a href="../index.html#segmentos" class="primary-nav__link">Onde Aplicar</a>
+          <a href="../index.html#desenvolvedor" class="primary-nav__link">Desenvolvedor</a>
+          <a
+            href="https://github.com/andrelinooficial/opnserver-latest/tree/main/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="primary-nav__link"
+          >
+            Documentação
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            href="https://github.com/andrelinooficial/opnserver-latest"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--github"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>
+            <span>Acessar GitHub</span>
+          </a>
+        </div>
+
+        <button
+          id="nav-toggle"
+          type="button"
+          class="nav-toggle"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg data-icon-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <svg data-icon-close viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display: none">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menu móvel">
+        <a href="../index.html#inicio">Início</a>
+        <a href="index.html">Recursos</a>
+        <a href="../index.html#segmentos">Onde Aplicar</a>
+        <a href="../index.html#desenvolvedor">Desenvolvedor</a>
+        <a
+          href="https://github.com/andrelinooficial/opnserver-latest/tree/main/docs"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Documentação
+        </a>
+        <div class="mobile-drawer__cta">
+          <a
+            href="https://github.com/andrelinooficial/opnserver-latest"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--github"
+            style="width: 100%"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>
+            <span>Acessar GitHub</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="conteudo-principal" class="resource-page-main">
+      <section class="section section--white resource-page-section">
+        <div class="container">
+          <a href="../index.html" class="resource-back-link">← Voltar para a página inicial</a>
+          <span class="eyebrow">Telemetria Real</span>
+          <h1 class="section-title" style="margin-bottom: 14px;">Dashboard & Monitoramento</h1>
+          <p class="opensource-universe-lead" style="max-width: 760px;">Visão geral do servidor Ubuntu Server 26.04 e saúde funcional dos serviços em tempo real.</p>
+          <p class="opensource-universe-muted" style="max-width: 760px; margin-top: 12px;">Exibe uso de CPU, memória RAM, discos reais, interfaces de rede, top processos e os 5 estados oficiais dos serviços (Ativo, Inativo, Parado, Falha e Não configurado).</p>
+          
+        </div>
+      </section>
+    </main>
+
+        <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div>
+            <a href="../index.html#inicio" class="footer-brand-plate" aria-label="OPNServer — Voltar ao início">
+              <img
+                src="../assets/images/Logo.png"
+                alt="OPNServer"
+                height="28"
+                decoding="async"
+              />
+            </a>
+            <p class="footer-desc">
+              Plataforma open-source para administração centralizada de servidores Ubuntu Server 26.04
+              com Active Directory, DNS, DHCP, File Server e monitoramento em tempo real.
+            </p>
+            <p class="footer-domain">opnserver.com.br</p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Navegação</h3>
+            <ul class="footer-links">
+              <li><a href="../index.html#inicio">Início</a></li>
+              <li><a href="../index.html#opensource-financas">Open Source</a></li>
+              <li><a href="../index.html#segmentos">Onde Aplicar</a></li>
+              <li><a href="../index.html#desenvolvedor">Sobre o Desenvolvedor</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Informações &amp; Links Úteis</h3>
+            <ul class="footer-links">
+              <li>
+                <a
+                  href="https://github.com/andrelinooficial/opnserver-latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Repositório GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/andrelinooficial/opnserver-latest/tree/main/docs"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Documentação Técnica
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/andrelinooficial/opnserver-latest/blob/main/docs/scripts/install.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Guia de Instalação (Ubuntu 26.04)
+                </a>
+              </li>
+              <li>
+                <a href="../privacidade.html" class="footer-privacy-link">Política de Privacidade</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Contatos</h3>
+            <ul class="footer-links">
+              <li>
+                <span class="footer-contact-label">WhatsApp</span>
+                <a
+                  href="https://wa.me/5511983641085"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="footer-contact-value"
+                >
+                  (11) 98364-1085
+                </a>
+              </li>
+              <li>
+                <span class="footer-contact-label">E-mail</span>
+                <a
+                  href="mailto:contato@opnserver.com.br"
+                  class="footer-contact-value"
+                >
+                  contato@opnserver.com.br
+                </a>
+              </li>
+              <li>
+                <span class="footer-contact-label">GitHub</span>
+                <a
+                  href="https://github.com/andrelinooficial/opnserver-latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="footer-contact-value"
+                >
+                  github.com/andrelinooficial
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span id="current-year">2026</span> OPNServer — Desenvolvido por Andrelino Lima.</p>
+          <p>Administração Open-Source para Ubuntu Server 26.04</p>
+        </div>
+      </div>
+    </footer>
+    <script src="../js/config.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

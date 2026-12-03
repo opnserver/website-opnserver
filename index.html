@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OPNServer — Administração Open-Source de Servidores Linux</title>
+    <meta
+      name="description"
+      content="Plataforma open-source para transformar uma instalação mínima do Ubuntu Server 26.04 em um servidor corporativo completo com Active Directory, DNS, DHCP e File Server."
+    />
+    <meta
+      name="keywords"
+      content="OPNServer, Ubuntu Server 26.04, Samba 4 AD DC, Samba Internal DNS, Kea DHCP, File Server, Linux Explorer, FastAPI, Fluent UI, open-source"
+    />
+    <meta name="author" content="Andrelino Lima — OPNServer" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0B1728" />
+
+    <link rel="canonical" href="https://opnserver.com.br/" />
+    <link rel="icon" type="image/png" href="assets/images/Logo.png" />
+    <link rel="apple-touch-icon" href="assets/images/Logo.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="OPNServer" />
+    <meta property="og:url" content="https://opnserver.com.br/" />
+    <meta
+      property="og:title"
+      content="OPNServer | Servidores Linux com Experiência Windows Server"
+    />
+    <meta
+      property="og:description"
+      content="Administre Active Directory, DNS, Kea DHCP, File Server e rede IPv4 no Ubuntu Server 26.04 através de uma interface web moderna e segura."
+    />
+    <meta property="og:image" content="https://opnserver.com.br/assets/images/opnserver-ad-dns.jpg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="OPNServer | Plataforma Open-Source para Infraestrutura Linux"
+    />
+    <meta
+      name="twitter:description"
+      content="Alternativa open-source para pequenas e médias empresas com Samba 4 AD DC, DNS, Kea DHCP e File Server sobre Ubuntu Server 26.04."
+    />
+
+    <!-- Google Fonts: Poppins + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Folhas de Estilo (Caminhos relativos compatíveis com GitHub Pages) -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+
+    <!-- Dados Estruturados Schema.org -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "OPNServer",
+        "operatingSystem": "Ubuntu Server 26.04",
+        "applicationCategory": "SystemAdministrationApplication",
+        "url": "https://opnserver.com.br",
+        "author": {
+          "@type": "Person",
+          "name": "Andrelino Lima"
+        },
+        "description": "Plataforma open-source para administração centralizada de servidores Ubuntu Server 26.04 com Active Directory, DNS, DHCP, File Server e monitoramento via interface web."
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#conteudo-principal" class="skip-link">Ir para o conteúdo principal</a>
+
+    <!-- ==================================================================
+         HEADER / NAVEGAÇÃO PRINCIPAL
+         ================================================================== -->
+    <header id="site-header" class="site-header">
+      <div class="container header-inner">
+        <a href="#inicio" class="brand-link" aria-label="OPNServer — Página inicial">
+          <img
+            src="assets/images/Logo.png"
+            alt="OPNServer"
+            height="40"
+            class="brand-logo"
+            decoding="async"
+          />
+        </a>
+
+        <nav class="primary-nav" aria-label="Navegação principal">
+          <a href="#inicio" class="primary-nav__link">Início</a>
+
+          <div class="nav-item nav-item--has-dropdown">
+            <a href="recursos/index.html" class="primary-nav__link" aria-haspopup="true" aria-expanded="false">Recursos</a>
+            <div class="mega-menu" role="region" aria-label="Recursos e Módulos do OPNServer">
+              <div class="mega-menu__content">
+                <div class="mega-menu__group">
+                  <div class="mega-menu__label">Módulos da V1</div>
+                  <div class="mega-menu__grid">
+                    <a href="recursos/active-directory.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--security" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                      </svg>
+                      <span>Active Directory (Samba 4)</span>
+                    </a>
+                    <a href="recursos/dns.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--network" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="2" y1="12" x2="22" y2="12" />
+                      </svg>
+                      <span>DNS (Samba Internal DNS)</span>
+                    </a>
+                    <a href="recursos/dhcp.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--server" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="3" width="20" height="6" rx="1.5" />
+                        <rect x="2" y="15" width="20" height="6" rx="1.5" />
+                      </svg>
+                      <span>DHCP Server (Kea DHCP)</span>
+                    </a>
+                    <a href="recursos/fileserver.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--backup" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z" />
+                      </svg>
+                      <span>File Server (SMB/CIFS)</span>
+                    </a>
+                    <a href="recursos/dashboard.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--monitor" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                      </svg>
+                      <span>Dashboard &amp; Monitoramento</span>
+                    </a>
+                    <a href="recursos/rede-sistema.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--ops" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2" />
+                      </svg>
+                      <span>Rede IPv4, Sistema &amp; systemd</span>
+                    </a>
+                  </div>
+                  <a href="recursos/index.html" class="mega-menu__all-link">Ver todos os recursos da V1</a>
+                </div>
+
+                <div class="mega-menu__group">
+                  <div class="mega-menu__label">Ferramentas &amp; Segurança</div>
+                  <div class="mega-menu__grid">
+                    <a href="recursos/seguranca-rbac.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--security" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="11" width="18" height="11" rx="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                      </svg>
+                      <span>RBAC &amp; Auditoria SQLite</span>
+                    </a>
+                    <a href="recursos/explorer-notepad.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--ops" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                      </svg>
+                      <span>Linux Explorer &amp; Notepad</span>
+                    </a>
+                    <a href="recursos/systemd.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--network" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="1 4 1 10 7 10" />
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+                      </svg>
+                      <span>Serviços systemd Controlados</span>
+                    </a>
+                    <a href="recursos/scripts-automatizados.html" class="mega-menu__item">
+                      <svg class="mega-icon mega-icon--backup" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="4 17 10 11 4 5" />
+                        <line x1="12" y1="19" x2="20" y2="19" />
+                      </svg>
+                      <span>Scripts automatizados</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <a href="recursos/index.html" class="mega-menu__feature">
+                <img src="assets/images/opnserver-operacao.jpg" alt="Operação do OPNServer em servidor Ubuntu" loading="lazy" />
+                <div class="mega-menu__feature-overlay">
+                  <div class="mega-menu__feature-title">Ubuntu Server 26.04 Simplificado</div>
+                  <p class="mega-menu__feature-desc">
+                    Interface web moderna com Microsoft Fluent UI v9 conectada diretamente aos serviços nativos do Linux.
+                  </p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <a href="#segmentos" class="primary-nav__link">Onde Aplicar</a>
+          <a href="#desenvolvedor" class="primary-nav__link">Desenvolvedor</a>
+          <a
+            href="https://github.com/andrelinooficial/opnserver-latest/tree/main/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="primary-nav__link"
+          >
+            Documentação
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            href="https://github.com/andrelinooficial/opnserver-latest"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--github"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>
+            <span>Acessar GitHub</span>
+          </a>
+        </div>
+
+        <button
+          id="nav-toggle"
+          type="button"
+          class="nav-toggle"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg data-icon-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <svg data-icon-close viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display: none">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menu móvel">
+        <a href="#inicio">Início</a>
+        <a href="#opensource-financas">Open Source</a>
+        <a href="#segmentos">Onde Aplicar</a>
+        <a href="#desenvolvedor">Desenvolvedor</a>
+        <a
+          href="https://github.com/andrelinooficial/opnserver-latest/tree/main/docs"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Documentação
+        </a>
+        <div class="mobile-drawer__cta">
+          <a
+            href="https://github.com/andrelinooficial/opnserver-latest"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--github"
+            style="width: 100%"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>
+            <span>Acessar GitHub</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="conteudo-principal">
+      <!-- ================================================================
+           HERO
+           ================================================================ -->
+      <section id="inicio" class="hero">
+        <div class="container">
+          <div class="hero-header">
+            <h1 class="hero-title">
+              OPNServer Core Ver. 0.3.1
+            </h1>
+            <p
+              style="
+                margin: 8px 0 14px;
+                font-size: 0.85rem;
+                font-weight: 400;
+                letter-spacing: 0.16em;
+                text-transform: uppercase;
+                color: #64748b;
+              "
+            >
+              BUSINESS INFRASTRUCTURE PLATFORM
+            </p>
+            <p class="hero-subtitle">
+              O OPNServer é uma plataforma de gerenciamento de infraestrutura baseada em software livre, centralizando Active Directory, DNS, DHCP, File Server e rede
+              em uma interface web moderna sobre HTTPS.
+            </p>
+            <div class="hero-actions">
+              <button type="button" id="open-install-modal" class="btn btn--primary">
+                <span>Instalar no Ubuntu 26.04</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+              <a
+                href="https://github.com/andrelinooficial/opnserver-latest/tree/main/docs"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline"
+              >
+                <span>Documentação técnica</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Carrossel contínuo de tecnologias (direita → esquerda) -->
+          <div class="tech-marquee" aria-label="Tecnologias nativas integradas ao OPNServer">
+            <div class="tech-marquee__track">
+              <ul class="tech-marquee__group">
+                <li class="tech-marquee__item"><img src="assets/logos/ubuntu.svg" alt="" width="24" height="24" /><span>Ubuntu Server 26.04</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/samba.svg" alt="" width="24" height="24" /><span>Samba 4 AD DC</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/samba.svg" alt="" width="24" height="24" /><span>Samba Internal DNS</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/kea-dhcp.svg" alt="" width="24" height="24" /><span>Kea DHCP</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/samba.svg" alt="" width="24" height="24" /><span>Samba SMB/CIFS</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/fastapi.svg" alt="" width="24" height="24" /><span>Python + FastAPI</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/react.svg" alt="" width="24" height="24" /><span>React</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/typescript.svg" alt="" width="24" height="24" /><span>TypeScript</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/fluentui.svg" alt="" width="24" height="24" /><span>Fluent UI v9</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/nginx.svg" alt="" width="24" height="24" /><span>Nginx HTTPS</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/sqlite.svg" alt="" width="24" height="24" /><span>SQLite WAL</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/systemd.svg" alt="" width="24" height="24" /><span>systemd</span></li>
+              </ul>
+              <ul class="tech-marquee__group" aria-hidden="true">
+                <li class="tech-marquee__item"><img src="assets/logos/ubuntu.svg" alt="" width="24" height="24" /><span>Ubuntu Server 26.04</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/samba.svg" alt="" width="24" height="24" /><span>Samba 4 AD DC</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/samba.svg" alt="" width="24" height="24" /><span>Samba Internal DNS</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/kea-dhcp.svg" alt="" width="24" height="24" /><span>Kea DHCP</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/samba.svg" alt="" width="24" height="24" /><span>Samba SMB/CIFS</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/fastapi.svg" alt="" width="24" height="24" /><span>Python + FastAPI</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/react.svg" alt="" width="24" height="24" /><span>React</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/typescript.svg" alt="" width="24" height="24" /><span>TypeScript</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/fluentui.svg" alt="" width="24" height="24" /><span>Fluent UI v9</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/nginx.svg" alt="" width="24" height="24" /><span>Nginx HTTPS</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/sqlite.svg" alt="" width="24" height="24" /><span>SQLite WAL</span></li>
+                <li class="tech-marquee__item"><img src="assets/logos/systemd.svg" alt="" width="24" height="24" /><span>systemd</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VITRINE DE SOLUÇÕES (Estilo Editorial)
+           ================================================================ -->
+      <section class="hero-showcase" aria-label="Pilares principais do OPNServer">
+        <div class="container">
+          <div class="feature-rows-list">
+            <!-- Item 1: Active Directory & DNS -->
+            <article class="feature-row" data-reveal>
+              <div class="feature-content">
+                <div class="feature-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+                    <line x1="6" y1="6" x2="6.01" y2="6" />
+                    <line x1="6" y1="18" x2="6.01" y2="18" />
+                  </svg>
+                </div>
+                <h2 class="feature-title">Desktop simplificado para administração</h2>
+                <p class="feature-desc">
+                  Um analista de TI acostumado ao ambiente gráfico do Windows utiliza a interface do OPNServer com total naturalidade — sem depender do terminal para tarefas do dia a dia. Gerencie <a href="#servicos" class="feature-highlight">Active Directory</a>, <a href="#servicos" class="feature-highlight">DNS</a>, <a href="#servicos" class="feature-highlight">Linux Explorer</a> e <a href="#servicos" class="feature-highlight">Serviços</a> em janelas familiares diretamente pelo navegador.
+                </p>
+              </div>
+              <div class="feature-frame">
+                <div class="feature-frame__inner">
+                  <div class="feature-frame__topbar">
+                    <span class="feature-frame__dot"></span>
+                    <span class="feature-frame__dot"></span>
+                    <span class="feature-frame__dot"></span>
+                    <span class="feature-frame__tag">opnserver · samba-ad-dc</span>
+                  </div>
+                  <img
+                    src="assets/images/opnserver-ad-dns.gif"
+                    alt="Gerenciamento de Active Directory e DNS no OPNServer"
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </article>
+
+            <!-- Item 2: Rede IPv4 & Kea DHCP -->
+            <article class="feature-row feature-row--reverse" data-reveal>
+              <div class="feature-content">
+                <div class="feature-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                </div>
+                <h2 class="feature-title">Rede IPv4 &amp; Kea DHCP Controlado</h2>
+                <p class="feature-desc">
+                  Configure interfaces IPv4 em interface da forma que você já está acostumado <a href="#solucoes" class="feature-highlight">(Documentação de Rede OPNServer)</a> caso a conectividade não seja confirmada. Gerencie escopos, reservas MAC e concessões no <a href="#tecnologias" class="feature-highlight">Kea DHCP</a> com ativação manual validada.
+                </p>
+              </div>
+              <div class="feature-frame">
+                <div class="feature-frame__inner">
+                  <div class="feature-frame__topbar">
+                    <span class="feature-frame__dot"></span>
+                    <span class="feature-frame__dot"></span>
+                    <span class="feature-frame__dot"></span>
+                    <span class="feature-frame__tag">opnserver · net-gateway</span>
+                  </div>
+                  <img
+                    src="assets/images/rede.gif"
+                    alt="Configuração de Rede IPv4 e Kea DHCP no OPNServer"
+                    width="960"
+                    height="720"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </article>
+
+            <!-- Item 3: File Server, Explorer & Monitoramento -->
+            <article class="feature-row" data-reveal>
+              <div class="feature-content">
+                <div class="feature-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                  </svg>
+                </div>
+                <h2 class="feature-title">File Server, Explorer &amp; Telemetria Real</h2>
+                <p class="feature-desc">
+                  Navegue visualmente pelos diretórios do Linux com um explorador web intuitivo, compartilhe pastas pela rede <a href="#tecnologias" class="feature-highlight">Samba SMB/CIFS</a> e gerencie permissões de acesso de forma simples e familiar.
+                </p>
+              </div>
+              <div class="feature-frame">
+                <div class="feature-frame__inner">
+                  <div class="feature-frame__topbar">
+                    <span class="feature-frame__dot"></span>
+                    <span class="feature-frame__dot"></span>
+                    <span class="feature-frame__dot"></span>
+                    <span class="feature-frame__tag">opnserver · fileserver-smb</span>
+                  </div>
+                  <img
+                    src="assets/images/explorer.gif"
+                    alt="Painel de administração e operação do OPNServer"
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           OPEN SOURCE & IMPACTO FINANCEIRO (Universo Orbital Interativo)
+           ================================================================ -->
+      <section id="opensource-financas" class="section section--white opensource-universe-section" aria-label="Open Source e economia para pequenas e médias empresas">
+        <div class="container opensource-universe-layout">
+          <div class="opensource-universe-copy" data-reveal>
+            <span class="eyebrow">Open Source &amp; Independência</span>
+            <h2 class="section-title">Alternativa aberta para servidores corporativos.</h2>
+            <p class="opensource-universe-lead">
+              O OPNServer entrega os serviços essenciais de domínio, rede e arquivos que pequenas e médias empresas precisam no dia a dia, eliminando licenças proprietárias por servidor ou por usuário.
+            </p>
+            <p class="opensource-universe-muted">
+              Sem Docker como requisito e sem caixas-pretas: cada serviço roda nativamente no Ubuntu Server 26.04 Minimal, mantendo independência técnica e transparência total.
+            </p>
+
+            <ul class="opensource-universe-points">
+              <li>
+                <span class="opensource-point-dot" aria-hidden="true"></span>
+                <span><strong>Zero licença proprietária:</strong> Active Directory, DNS, DHCP e File Server com software livre consolidado.</span>
+              </li>
+              <li>
+                <span class="opensource-point-dot" aria-hidden="true"></span>
+                <span><strong>Experiência familiar:</strong> área de trabalho web estilo Windows Server com Fluent UI v9.</span>
+              </li>
+              <li>
+                <span class="opensource-point-dot" aria-hidden="true"></span>
+                <span><strong>Serviços nativos reais:</strong> sem dados simulados — tudo reflete o estado real do Linux.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="opensource-orbit-wrap" data-reveal>
+            <div
+              id="opensource-orbit"
+              class="opensource-orbit"
+              role="region"
+              aria-label="Universo interativo de tecnologias Open Source — arraste os ícones entre as órbitas"
+            >
+              <div class="orbit-glow" aria-hidden="true"></div>
+
+              <div class="orbit-ring orbit-ring--0" data-orbit-index="0" aria-hidden="true"></div>
+              <div class="orbit-ring orbit-ring--1" data-orbit-index="1" aria-hidden="true"></div>
+              <div class="orbit-ring orbit-ring--2 orbit-ring--dashed" data-orbit-index="2" aria-hidden="true"></div>
+
+              <div class="orbit-core" aria-hidden="true">
+                <img src="assets/images/Logo.png" alt="" width="34" height="34" style="object-fit: contain;" />
+              </div>
+
+              <button type="button" class="orbit-node" data-orbit="0" data-angle="225" title="Ubuntu Server 26.04" aria-label="Ubuntu Server 26.04">
+                <img src="assets/logos/ubuntu.svg" alt="Ubuntu Server 26.04" width="22" height="22" draggable="false" />
+                <span class="orbit-node__label">Ubuntu 26.04</span>
+              </button>
+
+              <button type="button" class="orbit-node" data-orbit="0" data-angle="35" title="Samba 4 AD DC" aria-label="Samba 4 AD DC">
+                <img src="assets/logos/samba.svg" alt="Samba 4 AD DC" width="22" height="22" draggable="false" />
+                <span class="orbit-node__label">Samba 4 AD</span>
+              </button>
+
+              <button type="button" class="orbit-node" data-orbit="1" data-angle="110" title="Kea DHCP" aria-label="Kea DHCP">
+                <img src="assets/logos/kea-dhcp.svg" alt="Kea DHCP" width="22" height="22" draggable="false" />
+                <span class="orbit-node__label">Kea DHCP</span>
+              </button>
+
+              <button type="button" class="orbit-node" data-orbit="1" data-angle="275" title="Python + FastAPI" aria-label="FastAPI">
+                <img src="assets/logos/fastapi.svg" alt="FastAPI" width="22" height="22" draggable="false" />
+                <span class="orbit-node__label">FastAPI</span>
+              </button>
+
+              <button type="button" class="orbit-node" data-orbit="1" data-angle="15" title="SQLite WAL" aria-label="SQLite">
+                <img src="assets/logos/sqlite.svg" alt="SQLite" width="22" height="22" draggable="false" />
+                <span class="orbit-node__label">SQLite WAL</span>
+              </button>
+
+              <button type="button" class="orbit-node" data-orbit="2" data-angle="155" title="Nginx HTTPS" aria-label="Nginx">
+                <img src="assets/logos/nginx.svg" alt="Nginx HTTPS" width="22" height="22" draggable="false" />
+                <span class="orbit-node__label">Nginx HTTPS</span>
+              </button>
+
+              <button type="button" class="orbit-node" data-orbit="2" data-angle="320" title="React + Fluent UI v9" aria-label="React + Fluent UI v9">
+                <img src="assets/logos/fluentui.svg" alt="Fluent UI v9" width="22" height="22" draggable="false" />
+                <span class="orbit-node__label">Fluent UI v9</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           CENÁRIOS DE USO
+           ================================================================ -->
+      <section id="segmentos" class="section section--light segments-section" aria-label="Ambientes atendidos pelo OPNServer">
+        <div class="container segments-layout">
+          <div class="segments-grid" data-reveal>
+            <article class="segment-card">
+              <div class="segment-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect x="4" y="5" width="24" height="8" rx="2" fill="#DBEAFE" stroke="#0868D7" stroke-width="1.6" />
+                  <rect x="4" y="19" width="10" height="8" rx="1.5" fill="#EFF6FF" stroke="#0B1728" stroke-width="1.6" />
+                  <rect x="18" y="19" width="10" height="8" rx="1.5" fill="#EFF6FF" stroke="#0B1728" stroke-width="1.6" />
+                  <path d="M16 13v3M9 19v-3h14v3" stroke="#0868D7" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="8" cy="9" r="1.2" fill="#0868D7" />
+                </svg>
+              </div>
+              <h3 class="segment-card__title">Pequenas e Médias Empresas</h3>
+              <p class="segment-card__desc">Centralização de usuários, estações Windows/Linux e compartilhamentos de rede sem custo de CALs.</p>
+            </article>
+
+            <article class="segment-card">
+              <div class="segment-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M4 9.5A2.5 2.5 0 0 1 6.5 7H13l2.2 2.5H25.5A2.5 2.5 0 0 1 28 12v11.5a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 4 23.5v-14Z" fill="#DBEAFE" stroke="#0868D7" stroke-width="1.6" />
+                  <circle cx="16" cy="16.5" r="2.6" fill="#FFFFFF" stroke="#0B1728" stroke-width="1.5" />
+                  <path d="M11.2 23c.6-2.2 2.4-3.4 4.8-3.4s4.2 1.2 4.8 3.4" stroke="#0B1728" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3 class="segment-card__title">Escritórios &amp; Clínicas</h3>
+              <p class="segment-card__desc">Pastas departamentais com permissões por grupo do Active Directory e acesso web simplificado.</p>
+            </article>
+
+            <article class="segment-card">
+              <div class="segment-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect x="4" y="5" width="24" height="18" rx="2.5" fill="#EFF6FF" stroke="#0B1728" stroke-width="1.6" />
+                  <path d="M4 10h24" stroke="#0B1728" stroke-width="1.5" />
+                  <path d="M9.5 15l3.2 2.5-3.2 2.5" stroke="#0868D7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M15.5 20h6" stroke="#0868D7" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M11 27h10M16 23v4" stroke="#0B1728" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3 class="segment-card__title">Ambiente Educacional &amp; Prefeituras</h3>
+              <p class="segment-card__desc">Implantação acessível para escolas e órgãos públicos, entregando domínio, rede e arquivos sem custo para funcionalidades essenciais.</p>
+            </article>
+
+            <article class="segment-card">
+              <div class="segment-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M16 3.5L26 7.5v7.8c0 6.1-4.2 10.9-10 13.2-5.8-2.3-10-7.1-10-13.2V7.5L16 3.5Z" fill="#DBEAFE" stroke="#0868D7" stroke-width="1.6" stroke-linejoin="round" />
+                  <rect x="11.5" y="13.5" width="9" height="7" rx="1.4" fill="#FFFFFF" stroke="#0B1728" stroke-width="1.5" />
+                  <path d="M13.5 13.5v-1.8a2.5 2.5 0 0 1 5 0v1.8" stroke="#0B1728" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3 class="segment-card__title">Equipes de TI &amp; Laboratórios</h3>
+              <p class="segment-card__desc">Base ideal para laboratórios técnicos, homologação e criação de novos módulos e integrações sobre arquitetura aberta.</p>
+            </article>
+          </div>
+
+          <div class="segments-copy" data-reveal>
+            <span class="eyebrow">Onde aplicar</span>
+            <h2 class="section-title">Pensado para ambientes corporativos reais.</h2>
+            <p class="segments-lead">
+              Ideal para empresas e profissionais de TI que preferem a estabilidade do Linux mas valorizam a produtividade visual do Windows Server.
+            </p>
+            <a href="#servicos" class="btn btn--primary">
+              <span>Conhecer os módulos</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SOBRE O DESENVOLVEDOR
+           ================================================================ -->
+      <section id="desenvolvedor" class="section section--white" aria-label="Sobre o desenvolvedor do OPNServer">
+        <div class="container">
+          <div class="developer-card" data-reveal>
+            <div class="developer-content">
+              <div class="developer-header">
+                <div class="developer-avatar-wrap">
+                  <img
+                    src="assets/images/andrelino-lima.jpg"
+                    alt="Andrelino Lima — Analista de Redes e Infraestrutura de TI"
+                    class="developer-avatar"
+                    width="72"
+                    height="72"
+                    loading="lazy"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="developer-avatar-fallback" style="display: none" aria-hidden="true">
+                    AL
+                  </div>
+                </div>
+                <div class="developer-heading">
+                  <span class="eyebrow">Sobre o Desenvolvedor</span>
+                  <h2 class="section-title" style="margin-bottom: 4px;">Andrelino Lima</h2>
+                  <p class="opensource-universe-lead" style="margin-bottom: 0;">
+                    Analista de Redes e Infraestrutura de TI
+                  </p>
+                </div>
+              </div>
+
+              <div class="developer-bio">
+                <p class="opensource-universe-muted" style="margin-bottom: 10px;">
+                  Formado em <strong>Redes de Computadores pela Faculdade Nove de Julho (UNINOVE)</strong>, atua na área de infraestrutura de TI, com experiência na administração e manutenção de ambientes corporativos que envolvem <strong>Proxmox, OPNsense, Linux, Windows Server, entre outras tecnologias</strong>.
+                </p>
+                <p class="opensource-universe-muted" style="margin-bottom: 10px;">
+                  É o idealizador e desenvolvedor do <strong>OPNServer</strong>, um projeto criado a partir de uma necessidade real do cotidiano profissional: simplificar a administração de servidores Linux, reduzindo a dependência exclusiva da linha de comando e tornando o gerenciamento de serviços de infraestrutura mais intuitivo, visual e acessível.
+                </p>
+                <p class="opensource-universe-muted" style="margin-bottom: 0;">
+                  Seu trabalho é orientado pela busca de soluções <strong>open-source</strong> que contribuam para a modernização da infraestrutura de TI, promovendo maior autonomia tecnológica, redução de custos com licenciamento de softwares proprietários e menor dependência de soluções comerciais. Acredita que é possível construir ambientes corporativos seguros e eficientes utilizando tecnologias abertas, sem comprometer a qualidade e a confiabilidade dos serviços.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================================================================
+         FOOTER
+         ================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div>
+            <a href="#inicio" class="footer-brand-plate" aria-label="OPNServer — Voltar ao início">
+              <img
+                src="assets/images/Logo.png"
+                alt="OPNServer"
+                height="28"
+                decoding="async"
+              />
+            </a>
+            <p class="footer-desc">
+              Plataforma open-source para administração centralizada de servidores Ubuntu Server 26.04
+              com Active Directory, DNS, DHCP, File Server e monitoramento em tempo real.
+            </p>
+            <p class="footer-domain">opnserver.com.br</p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Navegação</h3>
+            <ul class="footer-links">
+              <li><a href="#inicio">Início</a></li>
+              <li><a href="#opensource-financas">Open Source</a></li>
+              <li><a href="#segmentos">Onde Aplicar</a></li>
+              <li><a href="#desenvolvedor">Sobre o Desenvolvedor</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Informações &amp; Links Úteis</h3>
+            <ul class="footer-links">
+              <li>
+                <a
+                  href="https://github.com/andrelinooficial/opnserver-latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Repositório GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/andrelinooficial/opnserver-latest/tree/main/docs"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Documentação Técnica
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/andrelinooficial/opnserver-latest/blob/main/docs/scripts/install.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Guia de Instalação (Ubuntu 26.04)
+                </a>
+              </li>
+              <li>
+                <a href="privacidade.html" class="footer-privacy-link">Política de Privacidade</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Contatos</h3>
+            <ul class="footer-links">
+              <li>
+                <span class="footer-contact-label">WhatsApp</span>
+                <a
+                  href="https://wa.me/5511983641085"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="footer-contact-value"
+                >
+                  (11) 98364-1085
+                </a>
+              </li>
+              <li>
+                <span class="footer-contact-label">E-mail</span>
+                <a
+                  href="mailto:contato@opnserver.com.br"
+                  class="footer-contact-value"
+                >
+                  contato@opnserver.com.br
+                </a>
+              </li>
+              <li>
+                <span class="footer-contact-label">GitHub</span>
+                <a
+                  href="https://github.com/andrelinooficial/opnserver-latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="footer-contact-value"
+                >
+                  github.com/andrelinooficial
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span id="current-year">2026</span> OPNServer — Desenvolvido por Andrelino Lima.</p>
+          <p>Administração Open-Source para Ubuntu Server 26.04</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal de Instalação Rápida -->
+    <div id="install-modal" class="install-modal" hidden aria-hidden="true">
+      <div class="install-modal__backdrop" data-close-install-modal></div>
+      <div
+        class="install-modal__card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="install-modal-title"
+      >
+        <div class="install-modal__head">
+          <div class="install-modal__badge">
+            <img src="assets/logos/ubuntu.svg" alt="Ubuntu Server 26.04" width="20" height="20" />
+            <span>Ubuntu Server 26.04 (Minimal)</span>
+          </div>
+          <button
+            type="button"
+            class="install-modal__close"
+            data-close-install-modal
+            aria-label="Fechar janela de instalação"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <h2 id="install-modal-title" class="install-modal__title">
+          Instalar o OPNServer no Servidor
+        </h2>
+        <p class="install-modal__desc">
+          O OPNServer é construído utilizando o <strong>Ubuntu Server 26.04</strong> como sistema operacional base e deve ser instalado exclusivamente nesta distribuição testada e homologada.
+        </p>
+
+        <div class="install-modal__box">
+          <div class="install-modal__box-label">
+            <span>Execute como root / sudo no terminal do Ubuntu Server 26.04:</span>
+          </div>
+          <div class="install-modal__code-row">
+            <code id="install-cmd-text">curl -fsSL https://opnserver.com.br/install.sh | sudo bash</code>
+            <button type="button" id="copy-install-cmd" class="install-modal__copy">
+              Copiar
+            </button>
+          </div>
+        </div>
+
+        <p class="install-modal__note">
+          Após concluir, o instalador exibirá o status final e o painel ficará acessível via HTTPS em <code>https://IP-DO-SERVIDOR:8001</code>.
+        </p>
+
+        <div class="install-modal__actions">
+          <a
+            href="https://github.com/andrelinooficial/opnserver-latest/blob/main/docs/scripts/install.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline"
+          >
+            Ver guia completo
+          </a>
+          <button type="button" class="btn btn--primary" data-close-install-modal>
+            Entendi
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
