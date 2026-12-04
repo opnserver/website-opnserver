@@ -104,25 +104,35 @@
     }
 
     if (toggleBtn && drawer) {
+      var backdrop = document.getElementById('mobile-drawer-backdrop');
+      var closeBtn = document.getElementById('mobile-drawer-close');
+      var recursosToggle = document.getElementById('mobile-recursos-toggle');
+      var recursosPanel = document.getElementById('mobile-recursos-panel');
+
       var closeDrawer = function () {
         drawer.classList.remove('is-open');
+        if (backdrop) backdrop.classList.remove('is-open');
+        document.body.classList.remove('mobile-menu-open');
         toggleBtn.setAttribute('aria-expanded', 'false');
         toggleBtn.setAttribute('aria-label', 'Abrir menu de navegação');
-        var openIcon = toggleBtn.querySelector('[data-icon-open]');
-        var closeIcon = toggleBtn.querySelector('[data-icon-close]');
-        if (openIcon) openIcon.classList.remove('is-hidden');
-        if (closeIcon) closeIcon.classList.add('is-hidden');
       };
 
       var openDrawer = function () {
         drawer.classList.add('is-open');
+        if (backdrop) backdrop.classList.add('is-open');
+        document.body.classList.add('mobile-menu-open');
         toggleBtn.setAttribute('aria-expanded', 'true');
         toggleBtn.setAttribute('aria-label', 'Fechar menu de navegação');
-        var openIcon = toggleBtn.querySelector('[data-icon-open]');
-        var closeIcon = toggleBtn.querySelector('[data-icon-close]');
-        if (openIcon) openIcon.classList.add('is-hidden');
-        if (closeIcon) closeIcon.classList.remove('is-hidden');
       };
+
+      if (recursosToggle && recursosPanel) {
+        recursosToggle.addEventListener('click', function () {
+          var isExpanded = recursosToggle.getAttribute('aria-expanded') === 'true';
+          recursosToggle.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+          recursosPanel.classList.toggle('is-open', !isExpanded);
+          recursosPanel.setAttribute('aria-hidden', isExpanded ? 'true' : 'false');
+        });
+      }
 
       toggleBtn.addEventListener('click', function () {
         if (drawer.classList.contains('is-open')) {
@@ -131,6 +141,17 @@
           openDrawer();
         }
       });
+
+      if (backdrop) {
+        backdrop.addEventListener('click', closeDrawer);
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          closeDrawer();
+          toggleBtn.focus();
+        });
+      }
 
       drawer.querySelectorAll('a').forEach(function (link) {
         link.addEventListener('click', closeDrawer);

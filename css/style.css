@@ -623,6 +623,10 @@ textarea {
   background-color: var(--gray-light);
 }
 
+.mobile-drawer-backdrop {
+  display: none;
+}
+
 .mobile-drawer {
   display: none;
   border-top: 1px solid var(--gray-border);
@@ -4065,4 +4069,70 @@ textarea.form-control {
   .resource-back-link {
     margin-bottom: 16px;
   }
+}
+
+/* ==========================================================================
+   Seção OPNCloud (AD em Nuvem)
+   ========================================================================== */
+.opncloud-section {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--gray-border);
+}
+
+.opncloud-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.opncloud-copy {
+  max-width: 580px;
+}
+
+.opncloud-copy .section-title {
+  margin-bottom: 12px;
+}
+
+.opncloud-lead {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--tech-blue);
+  font-weight: 600;
+}
+
+.opncloud-muted {
+  margin: 14px 0 0;
+  font-size: 0.96875rem;
+  line-height: 1.68;
+  color: var(--gray-muted);
+}
+
+.opncloud-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.opncloud-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.opncloud-cloud-svg {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  filter: drop-shadow(0 20px 32px rgba(8, 104, 215, 0.18));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.opncloud-cloud-svg:hover {
+  transform: translateY(-5px);
+  filter: drop-shadow(0 26px 38px rgba(8, 104, 215, 0.24));
 }

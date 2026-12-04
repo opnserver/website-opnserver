@@ -197,6 +197,7 @@
 
           <a href="#segmentos" class="primary-nav__link">Onde Aplicar</a>
           <a href="#desenvolvedor" class="primary-nav__link">Desenvolvedor</a>
+          <a href="#opncloud" class="primary-nav__link">OPNCloud</a>
           <a
             href="https://github.com/andrelinooficial/opnserver-latest/tree/main/docs"
             target="_blank"
@@ -229,46 +230,153 @@
           aria-expanded="false"
           aria-controls="mobile-drawer"
         >
-          <svg data-icon-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
-          <svg data-icon-close viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display: none">
+          <span class="nav-toggle__bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menu móvel">
+      <div class="mobile-drawer__head">
+        <a href="#inicio" class="mobile-drawer__brand" aria-label="OPNServer — Início">
+          <img src="assets/images/Logo.png" alt="OPNServer" height="32" decoding="async" />
+        </a>
+        <button
+          id="mobile-drawer-close"
+          type="button"
+          class="mobile-drawer__close"
+          aria-label="Fechar menu"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
       </div>
 
-      <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menu móvel">
-        <a href="#inicio">Início</a>
-        <a href="#opensource-financas">Open Source</a>
-        <a href="#segmentos">Onde Aplicar</a>
-        <a href="#desenvolvedor">Desenvolvedor</a>
+      <div class="mobile-drawer__links">
+        <a href="#inicio" class="mobile-drawer__item">
+          <span class="mobile-drawer__item-main">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+            </svg>
+            <span>Início</span>
+          </span>
+        </a>
+
+        <div class="mobile-drawer__accordion">
+          <button
+            type="button"
+            id="mobile-recursos-toggle"
+            class="mobile-drawer__item mobile-drawer__accordion-trigger"
+            aria-expanded="false"
+            aria-controls="mobile-recursos-panel"
+          >
+            <span class="mobile-drawer__item-main">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+              <span>Recursos</span>
+            </span>
+            <svg class="mobile-drawer__chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+
+          <div id="mobile-recursos-panel" class="mobile-drawer__subpanel" aria-hidden="true">
+            <div class="mobile-drawer__subpanel-inner">
+              <a href="recursos/active-directory.html">Active Directory (Samba 4)</a>
+              <a href="recursos/dns.html">DNS (Samba Internal DNS)</a>
+              <a href="recursos/dhcp.html">DHCP Server (Kea DHCP)</a>
+              <a href="recursos/fileserver.html">File Server (SMB/CIFS)</a>
+              <a href="recursos/dashboard.html">Dashboard &amp; Monitoramento</a>
+              <a href="recursos/rede-sistema.html">Rede IPv4, Sistema &amp; systemd</a>
+              <a href="recursos/seguranca-rbac.html">RBAC &amp; Auditoria SQLite</a>
+              <a href="recursos/explorer-notepad.html">Linux Explorer &amp; Notepad</a>
+              <a href="recursos/systemd.html">Serviços systemd Controlados</a>
+              <a href="recursos/scripts-automatizados.html">Scripts automatizados</a>
+              <a href="recursos/index.html" class="mobile-drawer__suball">Ver todos os recursos →</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#opensource-financas" class="mobile-drawer__item">
+          <span class="mobile-drawer__item-main">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 3" />
+            </svg>
+            <span>Open Source</span>
+          </span>
+        </a>
+
+        <a href="#segmentos" class="mobile-drawer__item">
+          <span class="mobile-drawer__item-main">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4" />
+            </svg>
+            <span>Onde Aplicar</span>
+          </span>
+        </a>
+
+        <a href="#desenvolvedor" class="mobile-drawer__item">
+          <span class="mobile-drawer__item-main">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" />
+            </svg>
+            <span>Desenvolvedor</span>
+          </span>
+        </a>
+
+        <a href="#opncloud" class="mobile-drawer__item">
+          <span class="mobile-drawer__item-main">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 18h10a4 4 0 0 0 .8-7.92A5.5 5.5 0 0 0 7.2 8.7 4 4 0 0 0 7 18z" />
+            </svg>
+            <span>OPNCloud</span>
+          </span>
+        </a>
+
         <a
           href="https://github.com/andrelinooficial/opnserver-latest/tree/main/docs"
           target="_blank"
           rel="noopener noreferrer"
+          class="mobile-drawer__item"
         >
-          Documentação
-        </a>
-        <div class="mobile-drawer__cta">
-          <a
-            href="https://github.com/andrelinooficial/opnserver-latest"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--github"
-            style="width: 100%"
-          >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          <span class="mobile-drawer__item-main">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
             </svg>
-            <span>Acessar GitHub</span>
-          </a>
-        </div>
-      </nav>
-    </header>
+            <span>Documentação</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="mobile-drawer__cta">
+        <a
+          href="https://github.com/andrelinooficial/opnserver-latest"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--github"
+          style="width: 100%"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          </svg>
+          <span>Acessar GitHub</span>
+        </a>
+      </div>
+    </nav>
 
     <main id="conteudo-principal">
       <!-- ================================================================
@@ -663,6 +771,138 @@
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           OPNCLOUD — ACTIVE DIRECTORY EM NUVEM
+           ================================================================ -->
+      <section id="opncloud" class="section section--light opncloud-section" aria-label="OPNCloud — Serviço de Active Directory em nuvem">
+        <div class="container opncloud-layout">
+          <div class="opncloud-copy" data-reveal>
+            <h2 class="section-title">OPNCloud</h2>
+            <p class="opncloud-lead">
+              Em breve, nosso serviço de Active Directory em nuvem!
+            </p>
+            <p class="opncloud-muted">
+              Gerencie usuários, grupos, permissões e autenticação de estações em um ambiente centralizado na nuvem, sem precisar investir em servidor físico local ou licenças proprietárias por usuário.
+            </p>
+            <p class="opncloud-muted">
+              Pensado para empresas com equipes distribuídas, filiais e escritórios que precisam da mesma autonomia e simplicidade do OPNServer disponíveis de qualquer lugar.
+            </p>
+
+            <div class="opncloud-actions">
+              <a
+                href="https://cloud.opnserver.com.br"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary opncloud-cta"
+              >
+                <span>Acessar cloud.opnserver.com.br</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="opncloud-visual" data-reveal aria-hidden="true">
+            <svg class="opncloud-cloud-svg" viewBox="0 0 360 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Gradiente principal volumétrico da nuvem -->
+                <linearGradient id="cloudBodyGrad" x1="180" y1="36" x2="180" y2="196" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6EB2FF" />
+                  <stop offset="38%" stop-color="#2880F0" />
+                  <stop offset="78%" stop-color="#0868D7" />
+                  <stop offset="100%" stop-color="#064A9E" />
+                </linearGradient>
+
+                <!-- Luz superior esquerda para dar volume realista -->
+                <radialGradient id="cloudTopLight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(148 72) rotate(55) scale(110 140)">
+                  <stop offset="0%" stop-color="#BCE0FF" stop-opacity="0.85" />
+                  <stop offset="55%" stop-color="#4FA0FF" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#0868D7" stop-opacity="0" />
+                </radialGradient>
+
+                <!-- Volume secundário frontal -->
+                <radialGradient id="cloudFrontPuff" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(216 126) rotate(40) scale(92 66)">
+                  <stop offset="0%" stop-color="#79BAFF" stop-opacity="0.65" />
+                  <stop offset="65%" stop-color="#1E76E5" stop-opacity="0.18" />
+                  <stop offset="100%" stop-color="#064A9E" stop-opacity="0" />
+                </radialGradient>
+
+                <!-- Sombra inferior realista -->
+                <linearGradient id="cloudBottomShade" x1="180" y1="145" x2="180" y2="196" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#043A7D" stop-opacity="0" />
+                  <stop offset="100%" stop-color="#04306B" stop-opacity="0.45" />
+                </linearGradient>
+
+                <!-- Sombra projetada no chão -->
+                <radialGradient id="cloudFloorShadow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 222) scale(122 14)">
+                  <stop offset="0%" stop-color="#0868D7" stop-opacity="0.22" />
+                  <stop offset="60%" stop-color="#0868D7" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#0868D7" stop-opacity="0" />
+                </radialGradient>
+
+                <!-- Filtro suave para camadas internas de nuvem -->
+                <filter id="cloudSoftBlur" x="-10%" y="-10%" width="120%" height="120%">
+                  <feGaussianBlur stdDeviation="4" />
+                </filter>
+              </defs>
+
+              <!-- Sombra projetada -->
+              <ellipse cx="180" cy="222" rx="122" ry="14" fill="url(#cloudFloorShadow)" />
+
+              <!-- Massa secundária traseira (profundidade) -->
+              <path
+                d="M112 178H270C298.7 178 322 154.7 322 126C322 99.6 302.3 77.8 276.8 74.5C267.4 45.2 240.1 24 207.8 24C172.9 24 143.8 48.7 137 81.6C132.2 80.5 127.2 80 122 80C88.9 80 62 106.9 62 140C62 161 77.8 178 112 178Z"
+                fill="#0753B0"
+                fill-opacity="0.22"
+                transform="translate(8 6)"
+              />
+
+              <!-- Silhueta orgânica principal da nuvem -->
+              <path
+                d="M88 192H268C302.2 192 330 164.2 330 130C330 98.7 306.8 72.8 276.6 68.6C265.9 39.1 237.7 18 204.5 18C164.5 18 131.6 48.6 128 87.7C122.4 86.2 116.5 85.4 110.5 85.4C74.3 85.4 45 114.7 45 150.9C45 173.6 64.2 192 88 192Z"
+                fill="url(#cloudBodyGrad)"
+              />
+
+              <!-- Camada de luz superior (volume cumulus) -->
+              <path
+                d="M88 192H268C302.2 192 330 164.2 330 130C330 98.7 306.8 72.8 276.6 68.6C265.9 39.1 237.7 18 204.5 18C164.5 18 131.6 48.6 128 87.7C122.4 86.2 116.5 85.4 110.5 85.4C74.3 85.4 45 114.7 45 150.9C45 173.6 64.2 192 88 192Z"
+                fill="url(#cloudTopLight)"
+              />
+
+              <!-- Dobra/nuvem frontal direita para realismo -->
+              <ellipse cx="222" cy="134" rx="82" ry="48" fill="url(#cloudFrontPuff)" filter="url(#cloudSoftBlur)" />
+
+              <!-- Dobra/nuvem frontal esquerda -->
+              <ellipse cx="116" cy="144" rx="56" ry="36" fill="#79BAFF" fill-opacity="0.22" filter="url(#cloudSoftBlur)" />
+
+              <!-- Sombreamento da base da nuvem -->
+              <path
+                d="M88 192H268C302.2 192 330 164.2 330 130C330 98.7 306.8 72.8 276.6 68.6C265.9 39.1 237.7 18 204.5 18C164.5 18 131.6 48.6 128 87.7C122.4 86.2 116.5 85.4 110.5 85.4C74.3 85.4 45 114.7 45 150.9C45 173.6 64.2 192 88 192Z"
+                fill="url(#cloudBottomShade)"
+              />
+
+              <!-- Reflexo suave na borda superior -->
+              <path
+                d="M142 74C151 46 176 26 205 26C233 26 257 43 267 68"
+                stroke="#E0F0FF"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-opacity="0.55"
+              />
+              <path
+                d="M62 138C65 113 85 95 110 95"
+                stroke="#E0F0FF"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-opacity="0.4"
+              />
+            </svg>
           </div>
         </div>
       </section>
