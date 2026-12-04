@@ -1,0 +1,35 @@
+# OPNServer
+
+> Plataforma open-source brasileira para transformar uma instalação mínima do Ubuntu Server 26.04 em um servidor corporativo completo com Active Directory (Samba 4 AD DC), DNS, Kea DHCP, File Server e interface web estilo Windows Server com Microsoft Fluent UI v9.
+
+## Visão Geral
+- **Site oficial:** https://opnserver.com.br/
+- **Repositório GitHub:** https://github.com/andrelinooficial/opnserver-latest
+- **Documentação:** https://github.com/andrelinooficial/opnserver-latest/tree/main/docs
+- **OPNCloud (AD em nuvem — em breve):** https://cloud.opnserver.com.br
+- **Sistema operacional base:** Ubuntu Server 26.04 Minimal (serviços nativos no Linux, sem Docker como requisito)
+- **Criador:** Andrelino Lima (Analista de Redes e Infraestrutura de TI)
+- **Licenciamento:** Open-source, sem custo de licenças proprietárias ou CALs por usuário
+
+## Principais Módulos da V1
+- [Active Directory (Samba 4 AD DC)](https://opnserver.com.br/recursos/active-directory.html): Gerenciamento de domínio, usuários, grupos e estações Windows/Linux.
+- [DNS (Samba Internal DNS)](https://opnserver.com.br/recursos/dns.html): Administração de zonas e registros DNS integrados ao domínio.
+- [DHCP Server (Kea DHCP)](https://opnserver.com.br/recursos/dhcp.html): Escopos IPv4, reservas e concessões em tempo real.
+- [File Server (SMB/CIFS)](https://opnserver.com.br/recursos/fileserver.html): Compartilhamentos departamentais com permissões integradas ao Active Directory.
+- [Dashboard & Monitoramento](https://opnserver.com.br/recursos/dashboard.html): Visão em tempo real do estado real dos serviços Linux.
+- [Rede IPv4, Sistema & systemd](https://opnserver.com.br/recursos/rede-sistema.html): Configuração de rede IPv4 e controle operacional do servidor.
+- [RBAC & Auditoria SQLite](https://opnserver.com.br/recursos/seguranca-rbac.html): Controle de acesso baseado em funções e registro de auditoria em SQLite WAL.
+- [Linux Explorer & Notepad](https://opnserver.com.br/recursos/explorer-notepad.html): Navegação e edição visual de arquivos diretamente pela interface web.
+- [Serviços systemd Controlados](https://opnserver.com.br/recursos/systemd.html): Gerenciamento seguro de serviços nativos do sistema.
+- [Scripts Automatizados](https://opnserver.com.br/recursos/scripts-automatizados.html): Automação de rotinas operacionais de infraestrutura.
+
+## Stack Tecnológica
+- **Backend:** Python + FastAPI + SQLite WAL
+- **Frontend:** React + TypeScript + Microsoft Fluent UI v9
+- **Infraestrutura Linux:** Ubuntu Server 26.04, Samba 4, Kea DHCP, systemd, Nginx HTTPS
+
+## Públicos Atendidos
+- Pequenas e médias empresas (PMEs) que buscam alternativa open-source ao Windows Server sem custo de CALs.
+- Escritórios e clínicas que precisam de pastas departamentais e controle de usuários.
+- Ambiente educacional, escolas e prefeituras.
+- Equipes de TI e laboratórios técnicos.

@@ -1,4 +1,34 @@
+# OPNServer — Políticas de Rastreamento (SEO Tradicional & Buscas por IA / GEO)
 User-agent: *
+Allow: /
+
+# Motores de busca tradicionais
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Motores de busca com IA e AI Overviews (2026)
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://opnserver.com.br/sitemap.xml

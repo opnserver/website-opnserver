@@ -13,10 +13,13 @@
       content="OPNServer, Ubuntu Server 26.04, Samba 4 AD DC, Samba Internal DNS, Kea DHCP, File Server, Linux Explorer, FastAPI, Fluent UI, open-source"
     />
     <meta name="author" content="Andrelino Lima — OPNServer" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#0B1728" />
 
     <link rel="canonical" href="https://opnserver.com.br/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://opnserver.com.br/" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://opnserver.com.br/llms.txt" />
     <link rel="icon" type="image/png" href="assets/images/Logo.png" />
     <link rel="apple-touch-icon" href="assets/images/Logo.png" />
 
@@ -31,12 +34,14 @@
     />
     <meta
       property="og:description"
-      content="Administre Active Directory, DNS, Kea DHCP, File Server e rede IPv4 no Ubuntu Server 26.04 através de uma interface web moderna e segura."
+      content="Administre Active Directory (Samba 4 AD DC), DNS, Kea DHCP, File Server e rede IPv4 no Ubuntu Server 26.04 através de uma interface web moderna e segura."
     />
     <meta property="og:image" content="https://opnserver.com.br/assets/images/opnserver-ad-dns.jpg" />
+    <meta property="og:image:alt" content="Interface web do OPNServer gerenciando Active Directory e DNS no Ubuntu Server 26.04" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://opnserver.com.br/" />
     <meta
       name="twitter:title"
       content="OPNServer | Plataforma Open-Source para Infraestrutura Linux"
@@ -45,6 +50,8 @@
       name="twitter:description"
       content="Alternativa open-source para pequenas e médias empresas com Samba 4 AD DC, DNS, Kea DHCP e File Server sobre Ubuntu Server 26.04."
     />
+    <meta name="twitter:image" content="https://opnserver.com.br/assets/images/opnserver-ad-dns.jpg" />
+    <meta name="twitter:image:alt" content="Painel web do OPNServer com Fluent UI v9" />
 
     <!-- Google Fonts: Poppins + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -59,20 +66,166 @@
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/animations.css" />
 
-    <!-- Dados Estruturados Schema.org -->
+    <!-- Dados Estruturados Schema.org (@graph para SEO e Resumos por IA) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "OPNServer",
-        "operatingSystem": "Ubuntu Server 26.04",
-        "applicationCategory": "SystemAdministrationApplication",
-        "url": "https://opnserver.com.br",
-        "author": {
-          "@type": "Person",
-          "name": "Andrelino Lima"
-        },
-        "description": "Plataforma open-source para administração centralizada de servidores Ubuntu Server 26.04 com Active Directory, DNS, DHCP, File Server e monitoramento via interface web."
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://opnserver.com.br/#organization",
+            "name": "OPNServer",
+            "url": "https://opnserver.com.br/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://opnserver.com.br/assets/images/Logo.png"
+            },
+            "founder": {
+              "@id": "https://opnserver.com.br/#author"
+            },
+            "sameAs": [
+              "https://github.com/andrelinooficial/opnserver-latest",
+              "https://cloud.opnserver.com.br"
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://opnserver.com.br/#author",
+            "name": "Andrelino Lima",
+            "jobTitle": "Analista de Redes e Infraestrutura de TI",
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Universidade Nove de Julho (UNINOVE)"
+            },
+            "knowsAbout": [
+              "Active Directory",
+              "Samba 4 AD DC",
+              "Ubuntu Server",
+              "Kea DHCP",
+              "Linux",
+              "OPNsense",
+              "Proxmox",
+              "Windows Server"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://opnserver.com.br/#website",
+            "url": "https://opnserver.com.br/",
+            "name": "OPNServer",
+            "description": "Plataforma open-source para administração centralizada de servidores Ubuntu Server 26.04 com Active Directory, DNS, DHCP e File Server.",
+            "inLanguage": "pt-BR",
+            "publisher": {
+              "@id": "https://opnserver.com.br/#organization"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://opnserver.com.br/#webpage",
+            "url": "https://opnserver.com.br/",
+            "name": "OPNServer — Administração Open-Source de Servidores Linux",
+            "description": "Transforme uma instalação mínima do Ubuntu Server 26.04 em um servidor corporativo completo com Active Directory (Samba 4), DNS, Kea DHCP, File Server e interface web estilo Windows Server.",
+            "inLanguage": "pt-BR",
+            "dateModified": "2026-12-03",
+            "isPartOf": {
+              "@id": "https://opnserver.com.br/#website"
+            },
+            "about": {
+              "@id": "https://opnserver.com.br/#software"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://opnserver.com.br/assets/images/opnserver-ad-dns.jpg"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://opnserver.com.br/#software",
+            "name": "OPNServer",
+            "alternateName": "OPNServer Open-Source",
+            "operatingSystem": "Ubuntu Server 26.04 Minimal (Linux)",
+            "applicationCategory": "SystemAdministrationApplication",
+            "softwareVersion": "1.0",
+            "inLanguage": "pt-BR",
+            "isAccessibleForFree": true,
+            "url": "https://opnserver.com.br/",
+            "downloadUrl": "https://github.com/andrelinooficial/opnserver-latest",
+            "codeRepository": "https://github.com/andrelinooficial/opnserver-latest",
+            "screenshot": "https://opnserver.com.br/assets/images/opnserver-ad-dns.jpg",
+            "author": {
+              "@id": "https://opnserver.com.br/#author"
+            },
+            "publisher": {
+              "@id": "https://opnserver.com.br/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "BRL",
+              "availability": "https://schema.org/InStock"
+            },
+            "featureList": [
+              "Active Directory Domain Controller com Samba 4 AD DC",
+              "DNS Corporativo com Samba Internal DNS",
+              "Servidor DHCP IPv4 com Kea DHCP",
+              "File Server SMB/CIFS com permissões por grupo do AD",
+              "Interface web moderna com React e Microsoft Fluent UI v9",
+              "Linux Explorer e Notepad integrados na web",
+              "Controle de serviços systemd e scripts automatizados",
+              "Auditoria SQLite WAL e RBAC"
+            ],
+            "description": "Plataforma open-source para administração centralizada de servidores Ubuntu Server 26.04 com Active Directory, DNS, Kea DHCP, File Server e monitoramento via interface web sem custo de licenças proprietárias."
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://opnserver.com.br/#modules",
+            "name": "Módulos do OPNServer",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Active Directory (Samba 4)",
+                "url": "https://opnserver.com.br/recursos/active-directory.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "DNS (Samba Internal DNS)",
+                "url": "https://opnserver.com.br/recursos/dns.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "DHCP Server (Kea DHCP)",
+                "url": "https://opnserver.com.br/recursos/dhcp.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "File Server (SMB/CIFS)",
+                "url": "https://opnserver.com.br/recursos/fileserver.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "name": "Dashboard & Monitoramento",
+                "url": "https://opnserver.com.br/recursos/dashboard.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "name": "Rede IPv4, Sistema & systemd",
+                "url": "https://opnserver.com.br/recursos/rede-sistema.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 7,
+                "name": "OPNCloud — AD em Nuvem (Em breve)",
+                "url": "https://cloud.opnserver.com.br"
+              }
+            ]
+          }
+        ]
       }
     </script>
   </head>
