@@ -5,7 +5,7 @@
 #
 set -euo pipefail
 
-RAW_INSTALLER_URL="https://raw.githubusercontent.com/andrelinooficial/opnserver-latest/main/installer/install.sh"
+RAW_INSTALLER_URL="https://raw.githubusercontent.com/andrelinooficial/opnserver-latest/main/scripts/install.sh"
 
 if [[ "${EUID}" -ne 0 ]]; then
     printf '[ERRO] Execute como root: curl -fsSL https://opnserver.com.br/install.sh | sudo bash\n' >&2
