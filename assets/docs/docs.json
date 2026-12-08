@@ -1,0 +1,37 @@
+{
+  "basePath": "assets/docs",
+  "categories": [
+    {
+      "id": "scripts",
+      "title": "Scripts",
+      "folder": "scripts",
+      "description": "Documentação dos scripts de instalação, automação e manutenção do OPNServer.",
+      "files": [
+        "install.md"
+      ]
+    },
+    {
+      "id": "modulos",
+      "title": "Módulos",
+      "folder": "modulos",
+      "description": "Guias técnicos de Active Directory, DNS, DHCP, File Server e demais módulos.",
+      "files": [
+        "Active Directory.md"
+      ]
+    },
+    {
+      "id": "programas-utilitarios",
+      "title": "Programas Utilitários",
+      "folder": "Programas utilitarios",
+      "description": "Ferramentas auxiliares, utilitários de sistema e integrações.",
+      "files": []
+    },
+    {
+      "id": "design-ui-ux",
+      "title": "Design UI / UX",
+      "folder": "design UI UX",
+      "description": "Padrões visuais, Fluent UI v9, fluxos de interface e diretrizes de experiência.",
+      "files": []
+    }
+  ]
+}
